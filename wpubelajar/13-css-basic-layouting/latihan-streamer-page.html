@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+ 
+<head>
+  <meta charset="UTF-8">
+  <title>Windah Basudara | Gaming Creator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+ 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    body {
+      font-family: Inter, arial, sans-serif;
+      background: linear-gradient(135deg, #120929 0%, #1c1042 50%, #2b1463 100%);
+      color: #f1f5f9;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+ 
+    .top-banner {
+      background: linear-gradient(to right, #f97316, #f59e0b, #fbbf24);
+      color: #1e1b4b;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
+    }
+ 
+    .navbar {
+      background-color:rgba(18, 9, 41, 0.75);
+      padding: 15px 50px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+ 
+    .navbar .nav-logo {
+      float: left;
+      color: #826dc0;
+      font-size: 24px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+ 
+    .navbar .nav-menu {
+      float: right;
+      list-style: none;
+      margin-top: 5px;
+    }
+ 
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 25px;
+    }
+ 
+    .navbar .nav-menu li a {
+      color: #cad2e6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      position: relative;
+    }
+ 
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #c084fc;
+      transition: width 0.3s;
+    }
+ 
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+    }
+ 
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+ 
+    main .bio {
+      background: linear-gradient(145deg, rgba(46, 22, 102, 0.88), rgba(25, 13, 61, 0.92));
+      padding: 35px;
+      border-radius: 16px;
+      margin-bottom: 50px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow:0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+ 
+    main .bio img {
+      float: left;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      margin-right: 20px;
+      margin-bottom: 5px;
+    }
+ 
+    main .bio h2 {
+      margin-bottom: 15px;
+      font-size: 32px;
+      background:linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #818cf8 100%);
+      background-clip: text;
+      color: transparent;
+    }
+ 
+    main .bio p {
+      margin-bottom: 15px;
+    }
+ 
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+ 
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 6px solid rgba(192, 132, 252, 0.55);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      position: relative;
+    }
+ 
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      display: block;
+      max-width: 600px;
+    }
+ 
+    main .card-container .profile-wrapper .badge {
+      background-color: #ef4444;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+    }
+ 
+    main .schedule {
+      background: linear-gradient(145deg, rgba(46, 22, 102, 0.85), rgba(25, 13, 61, 0.92));
+      padding: 30px;
+      border: 1px dashed #c084fc;
+      margin-bottom: 60px;
+      border-radius: 12px;
+    }
+ 
+    :is(.schedule, .gallery) h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+ 
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+    }
+ 
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+ 
+    main .schedule ul li:nth-child(even) {
+      background-color:rgba(168, 85, 247, 0.14);
+      border-radius: 6px;
+    }
+ 
+    main .schedule ul li:hover {
+      transform: scale(1.02);
+      color: #d8b4fe;
+    }
+ 
+    main .schedule ul li b {
+      color: #c084fc;
+    }
+ 
+    main .gallery {
+      text-align: center;
+    }
+ 
+    main .gallery h3 {
+      text-align: left;
+      margin-bottom: 30px;
+      border-left: 6px solid #c084fc;
+      padding-left: 15px;
+    }
+ 
+    main .gallery .video-item {
+      display: inline-block;
+      width: 23%;
+      margin: 1%;
+      background-color: linear-gradient(160deg, rgba(46, 22, 102, 0.85), rgba(25, 13, 61, 0.95));
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      text-align: left;
+      transition: 0.3s;
+    }
+ 
+    main .gallery .video-item:hover {
+      box-shadow:0 10px 25px rgba(168, 85, 247, 0.35);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+ 
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.5;
+      filter: grayscale(80%);
+    }
+ 
+    main .gallery .video-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+ 
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+ 
+    main .gallery .video-item .video-info h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #f3e8ff;
+    }
+ 
+    main .gallery .video-item .video-info p {
+      font-size: 11px;
+      color: #c4b5fd;
+    }
+ 
+    .chat-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #9333ea, #6366f1);
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 32px;
+      text-align: center;
+      line-height: 70px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.45);
+      transition: 0.3s;
+    }
+ 
+    .chat-btn:hover {
+      background: linear-gradient(135deg, #a855f7, #818cf8);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <!-- Promo Banner -->
+  <div class="top-banner">
+    👻 JUMPSCARE ALERT! Windah live malam ini — siapin jantung dan camilan, jangan kabur duluan!
+  </div>
+ 
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">WINDAH BASUDARA</a>
+    <ul class="nav-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+ 
+  <main>
+    <!-- About Section -->
+    <section class="bio">
+      <img src="assets/images/Windah-cover.png" alt="Windah Basudara Profile" class="bio-img">
+      <h2>Windah Basudara: Teriak Dulu, Mikir Belakangan</h2>
+      <p>Halo gaes, saya Windah Basudara! Kreator konten gaming asal Indonesia yang dikenal lewat video dan live stream game horor, game variety, sampai petualangan random lainnya. Modal utamanya cuma satu: reaksi jujur yang nggak bisa disembunyiin, entah itu ngakak, panik, atau kaget setengah mati. Komunitas di sini sudah kayak tongkrongan yang selalu buka, kapan pun kamu butuh ketawa. Di setiap permainan, selalu ada momen seru dan kejutan yang bikin suasana makin ramai. Siapa tahu, kamu juga ikut merasakan tegang dan serunya petualangan bareng kami!</p>
+      <p>Di sini kita nggak cuma main game, tapi juga bikin suasana jadi seru bareng-bareng. Yuk gabung, rame-rame ketawa, teriak, dan lihat siapa yang paling berani malam ini! Siapkan diri untuk tantangan berikutnya, karena setiap game punya cerita dan pengalaman berbeda. Ajak teman-temanmu juga supaya tongkrongan ini makin ramai dan penuh keseruan!</p>
+    </section>
+ 
+    <!-- Profile Status -->
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        <img src="assets/images/Windah-live.png" alt="Windah Live">
+      </figure>
+    </section>
+ 
+    <!-- Weekly Schedule -->
+    <section class="schedule">
+      <h3>🎮 Current Streaming Schedule</h3>
+      <ul>
+        <li>Senin: <b>11.50-13.40</b> (GTA VI Gameplay Series)</li>
+        <li>Rabu: <b>16.00 - 19.00</b> (GTA VI: Pecahin Misteri)</li>
+        <li>Jumat: <b>20.00 - Late</b> (Horror Night Special)</li>
+        <li>Sabtu: <b>18.30 - 21.00</b> (Roblox Mountain Maps)</li>
+      </ul>
+    </section>
+ 
+    <!-- Highlights Gallery -->
+    <section class="gallery">
+      <h3>Latest Highlights</h3>
+ 
+      <figure class="video-item">
+        <img src="assets/images/Windah-foto1.png" alt="Clip 1">
+        <figcaption class="video-info">
+          <h4>Tempat Tersembunyi Baru!</h4>
+          <p>2.8M Views • 12 hours ago</p>
+        </figcaption>
+      </figure>
+ 
+      <figure class="video-item">
+        <img src="assets/images/Windah-foto2.png" alt="Clip 2">
+        <figcaption class="video-info">
+          <h4>Horor Pesantren 1998</h4>
+          <p>1.9M Views • 1 day ago</p>
+        </figcaption>
+      </figure>
+ 
+      <figure class="video-item">
+        <img src="assets/images/Windah-foto3.png" alt="Clip 3">
+        <figcaption class="video-info">
+          <h4>Horor Plot Twist Paling Gila!</h4>
+          <p>2.1M Views • 3 day ago</p>
+        </figcaption>
+      </figure>
+ 
+      <figure class="video-item">
+        <img src="assets/images/Windah-foto4.png" alt="Clip 4">
+        <figcaption class="video-info">
+          <h4>Nyuri Jet di Markas Militer!</h4>
+          <p>1.3M Views • 1 week ago</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+ 
+  <!-- Chat Button -->
+  <a href="#" class="chat-btn" title="Gabung Discord">💬</a>
+ 
+</body>
+ 
+</html>
+
